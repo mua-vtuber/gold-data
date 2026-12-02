@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T16:00:43.669292+09:00",
+  "lastUpdated": "2026-12-03T05:13:17.066450+09:00",
   "dataDate": "20261201",
   "korean": {
     "price": 155060.0,
@@ -8,12 +8,12 @@
     "source": "KRX"
   },
   "international": {
-    "priceUsd": 3609.5,
-    "priceKrw": 154047.96,
-    "asOf": "2026-12-02T07:00:44Z"
+    "priceUsd": 3663.67,
+    "priceKrw": 156352.78,
+    "asOf": "2026-12-02T20:13:15Z"
   },
-  "exchangeRate": 1327.45,
-  "exchangeRateDate": "2026-12-01",
+  "exchangeRate": 1327.39,
+  "exchangeRateDate": "2026-12-02",
   "premium": null,
   "premiumAvailable": false
 }
