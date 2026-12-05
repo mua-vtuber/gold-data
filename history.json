@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-09-29",
+  "lastUpdated": "2026-12-03",
   "data": [
     {
       "date": "2020-01-02",
@@ -13313,6 +13313,411 @@
       "exchangeRate": 1353.36,
       "premium": 0.17,
       "premiumAvailable": true
+    },
+    {
+      "date": "2026-09-30",
+      "koreanPrice": 182940.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-01",
+      "koreanPrice": 183480.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-02",
+      "koreanPrice": 182770.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-06",
+      "koreanPrice": 179000.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-07",
+      "koreanPrice": 178750.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-08",
+      "koreanPrice": 177480.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-12",
+      "koreanPrice": 179970.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-13",
+      "koreanPrice": 181100.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-14",
+      "koreanPrice": 179180.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-15",
+      "koreanPrice": 179050.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-16",
+      "koreanPrice": 179200.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-19",
+      "koreanPrice": 178960.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-20",
+      "koreanPrice": 176350.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-21",
+      "koreanPrice": 175250.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-22",
+      "koreanPrice": 174290.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-23",
+      "koreanPrice": 171250.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-26",
+      "koreanPrice": 170400.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-27",
+      "koreanPrice": 170390.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-28",
+      "koreanPrice": 173190.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-29",
+      "koreanPrice": 173000.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-10-30",
+      "koreanPrice": 171020.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-02",
+      "koreanPrice": 169030.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-03",
+      "koreanPrice": 168970.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-04",
+      "koreanPrice": 173870.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-05",
+      "koreanPrice": 178460.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-06",
+      "koreanPrice": 176690.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-09",
+      "koreanPrice": 178770.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-10",
+      "koreanPrice": 177290.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-11",
+      "koreanPrice": 174890.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-12",
+      "koreanPrice": 170150.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-13",
+      "koreanPrice": 168200.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-16",
+      "koreanPrice": 166100.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-17",
+      "koreanPrice": 166860.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-18",
+      "koreanPrice": 162090.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-19",
+      "koreanPrice": 159750.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-20",
+      "koreanPrice": 153090.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-23",
+      "koreanPrice": 157000.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-24",
+      "koreanPrice": 156760.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-25",
+      "koreanPrice": 152200.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-26",
+      "koreanPrice": 154490.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-27",
+      "koreanPrice": 157350.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-11-30",
+      "koreanPrice": 156490.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-12-01",
+      "koreanPrice": 155060.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-12-02",
+      "koreanPrice": 153600.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-12-03",
+      "koreanPrice": 155710.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
     }
   ]
 }
