@@ -302,7 +302,8 @@ def run(mode, now_kst=None, koreadata_api_key=None):
     )
 
     history = load_history()
-    existing_dates = {str(item["date"]) for item in history.get("data", [])}
+    existing_rows = {str(item["date"]): item for item in history.get("data", [])}
+    existing_dates = set(existing_rows)
     if not existing_dates:
         start_date = (now_kst - timedelta(days=30)).strftime("%Y-%m-%d")
     elif mode == "realtime":
@@ -314,25 +315,48 @@ def run(mode, now_kst=None, koreadata_api_key=None):
         start_date = max(min(existing_dates), rolling_start)
     print(f"Mode: {mode}; scanning official KRX dates from {start_date} through {today}")
 
-    # The official API publishes KRX data on the following business day. Do not
-    # mix a same-day KRX close with LBMA/FX values that have not closed yet.
+    # Use only official closes. Never publish on a failed KRX request.
     korean_prices = get_korean_gold_prices(api_key, start_date, today)
-
+    validate_history(history)
     missing_prices = {
         date: price for date, price in korean_prices.items() if date not in existing_dates
     }
-    if not missing_prices:
+    # Retry recent comparison gaps on the daily scan using the saved KRX close.
+    gaps = {
+        date: row["koreanPrice"]
+        for date, row in existing_rows.items()
+        if mode == "daily" and start_date <= date <= today
+        and row.get("premiumAvailable") is False
+    }
+    candidates = {**gaps, **missing_prices}
+    if not candidates:
         validate_history(history, korean_prices)
-        print("KRX request succeeded; no missing trading dates were found.")
+        print("KRX request succeeded; no missing trading or comparison dates were found.")
         return 0
 
-    missing_dates = sorted(missing_prices)
-    print(f"Found {len(missing_dates)} missing KRX trading dates: {', '.join(missing_dates)}")
-    international_prices = fetch_lbma_prices()
-    exchange_rates = fetch_exchange_rates(missing_dates[0], missing_dates[-1])
-    new_entries = build_entries(missing_prices, international_prices, exchange_rates)
+    if missing_prices:
+        print(f"Found {len(missing_prices)} missing KRX trading dates")
+    dates = sorted(candidates)
+    try:
+        international_prices = fetch_lbma_prices()
+        exchange_rates = fetch_exchange_rates(dates[0], dates[-1])
+        new_entries = build_entries(candidates, international_prices, exchange_rates)
+    except UpstreamDataError as exc:
+        print(f"Comparison unavailable; keeping official KRX closes only: {exc}",
+              file=sys.stderr)
+        new_entries = build_entries(missing_prices, {}, {})
 
-    updated_data = list(history.get("data", [])) + new_entries
+    changes = {
+        row["date"]: row
+        for row in new_entries
+        if row["date"] in missing_prices or row["premiumAvailable"]
+    }
+    if not changes:
+        validate_history(history, korean_prices)
+        print("No history changes.")
+        return 0
+
+    updated_data = list({**existing_rows, **changes}.values())
     updated_data.sort(key=lambda item: item["date"])
     updated_history = {
         **history,
@@ -341,7 +365,7 @@ def run(mode, now_kst=None, koreadata_api_key=None):
     }
     validate_history(updated_history, korean_prices)
     save_history(updated_history)
-    print(f"Saved {len(new_entries)} entries. Total entries: {len(updated_data)}")
+    print(f"Saved {len(missing_prices)} KRX entries and {len(changes) - len(missing_prices)} comparison backfills. Total entries: {len(updated_data)}")
     return 0
 
 

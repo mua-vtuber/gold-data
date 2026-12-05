@@ -251,7 +251,7 @@ class UpdatePriceTest(unittest.TestCase):
             "test-key", "2026-05-05", "2026-08-03"
         )
 
-    def test_run_does_not_call_other_upstreams_when_no_krx_date_is_missing(self):
+    def test_afternoon_scan_does_not_call_other_upstreams_when_no_krx_date_is_missing(self):
         history = {
             "lastUpdated": "2026-07-31",
             "data": [
@@ -279,7 +279,7 @@ class UpdatePriceTest(unittest.TestCase):
             patch.object(update_price, "save_history") as save_history,
         ):
             result = update_price.run(
-                "daily",
+                "realtime",
                 now_kst=datetime(2026, 8, 3, tzinfo=timezone.utc),
                 koreadata_api_key="test-key",
             )
@@ -414,31 +414,56 @@ class UpdatePriceTest(unittest.TestCase):
 
         save_history.assert_not_called()
 
-    def test_comparison_api_failure_never_saves_partial_history(self):
-        history = {"lastUpdated": "2026-04-02", "data": [{"date": "2026-04-02"}]}
+    def test_comparison_failure_saves_domestic_rows_without_duplicates(self):
+        original = update_price.build_entries(
+            {"2026-04-02": 179000.0}, {"2026-04-02": 3100.0}, {"2026-04-02": 1400.0}
+        )[0]
+        official = {"2026-04-02": 179000.0, "2026-04-03": 180000.0}
+        now = datetime(2026, 4, 6, tzinfo=timezone.utc)
+        failure = update_price.UpstreamDataError("comparison unavailable")
+        for lbma_failed in (True, False):
+            with self.subTest(lbma_failed=lbma_failed):
+                history = {"lastUpdated": original["date"], "data": [original]}
+                with (
+                    patch.object(update_price, "load_history", return_value=history) as load,
+                    patch.object(update_price, "get_korean_gold_prices", return_value=official),
+                    patch.object(update_price, "fetch_lbma_prices", return_value={},
+                                 side_effect=failure if lbma_failed else None),
+                    patch.object(update_price, "fetch_exchange_rates", side_effect=failure),
+                    patch.object(update_price, "save_history") as save,
+                ):
+                    self.assertEqual(update_price.run("daily", now, "test-key"), 0)
+                    saved = save.call_args.args[0]
+                    self.assertEqual(saved["lastUpdated"], "2026-04-03")
+                    self.assertEqual(saved["data"], [
+                        original,
+                        update_price.build_entries({"2026-04-03": 180000.0}, {}, {})[0],
+                    ])
+                    load.return_value = saved
+                    self.assertEqual(update_price.run("daily", now, "test-key"), 0)
+                    save.assert_called_once()
+
+    def test_daily_fills_existing_gap_only_with_same_date_comparison(self):
+        domestic = {"2026-04-02": 179000.0, "2026-04-03": 180000.0}
+        history = {"lastUpdated": "2026-04-03",
+                   "data": update_price.build_entries(domestic, {}, {})}
         with (
             patch.object(update_price, "load_history", return_value=history),
-            patch.object(
-                update_price,
-                "get_korean_gold_prices",
-                return_value={"2026-04-02": 179000.0, "2026-04-03": 180000.0},
-            ),
-            patch.object(update_price, "fetch_lbma_prices", return_value={}),
-            patch.object(
-                update_price,
-                "fetch_exchange_rates",
-                side_effect=update_price.UpstreamDataError("Frankfurter timeout"),
-            ),
-            patch.object(update_price, "save_history") as save_history,
+            patch.object(update_price, "get_korean_gold_prices", return_value=domestic),
+            patch.object(update_price, "fetch_lbma_prices",
+                         return_value={"2026-04-03": 3100.0}),
+            patch.object(update_price, "fetch_exchange_rates",
+                         return_value={"2026-04-02": 1400.0, "2026-04-03": 1401.0}),
+            patch.object(update_price, "save_history") as save,
         ):
-            with self.assertRaisesRegex(update_price.UpstreamDataError, "Frankfurter timeout"):
-                update_price.run(
-                    "daily",
-                    now_kst=datetime(2026, 4, 6, tzinfo=timezone.utc),
-                    koreadata_api_key="test-key",
-                )
-
-        save_history.assert_not_called()
+            self.assertEqual(update_price.run(
+                "daily", datetime(2026, 4, 6, tzinfo=timezone.utc), "test-key"
+            ), 0)
+        saved = save.call_args.args[0]
+        self.assertEqual(saved["data"][0], history["data"][0])
+        self.assertEqual(len(saved["data"]), 2)
+        self.assertEqual(saved["data"][1]["koreanPrice"], 180000.0)
+        self.assertTrue(saved["data"][1]["premiumAvailable"])
 
     def test_cli_main_returns_nonzero_for_upstream_failure(self):
         with (

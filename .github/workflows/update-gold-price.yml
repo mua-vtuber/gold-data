@@ -1,6 +1,9 @@
 name: Update Gold Price History
 
 on:
+  push:
+    branches: [main]
+    paths: ['scripts/update_price.py']
   schedule:
     # 오후 16:00 KST (UTC 07:00) - 공공데이터포털 게시분 재확인
     - cron: '0 7 * * 1-5'
@@ -43,6 +46,8 @@ jobs:
           if [ "${{ github.event.action }}" = "update-realtime" ]; then
             mode=realtime
           elif [ "${{ github.event.action }}" = "update-daily" ]; then
+            mode=daily
+          elif [ "${{ github.event_name }}" = "push" ]; then
             mode=daily
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             mode="${{ github.event.inputs.mode }}"
