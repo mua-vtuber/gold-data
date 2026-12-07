@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03",
+  "lastUpdated": "2026-12-04",
   "data": [
     {
       "date": "2020-01-02",
@@ -13713,6 +13713,15 @@
     {
       "date": "2026-12-03",
       "koreanPrice": 155710.0,
+      "internationalPrice": null,
+      "internationalPriceKrw": null,
+      "exchangeRate": null,
+      "premium": null,
+      "premiumAvailable": false
+    },
+    {
+      "date": "2026-12-04",
+      "koreanPrice": 155090.0,
       "internationalPrice": null,
       "internationalPriceKrw": null,
       "exchangeRate": null,
